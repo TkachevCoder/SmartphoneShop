@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/categoriesFragment">
+
+    <!-- Главные фрагменты для BottomNavigation -->
+    <fragment
+        android:id="@+id/categoriesFragment"
+        android:name="com.course.phoneshop.ui.categories.CategoriesFragment"
+        android:label="Каталог"
+        tools:layout="@layout/fragment_categories">
+
+        <action
+            android:id="@+id/action_categories_to_products"
+            app:destination="@id/productsFragment" />
+
+        <action
+            android:id="@+id/action_categories_to_services"
+            app:destination="@id/servicesFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cartFragment"
+        android:name="com.course.phoneshop.ui.cart.CartFragment"
+        android:label="Корзина"
+        tools:layout="@layout/fragment_cart">
+
+        <action
+            android:id="@+id/action_cartFragment_to_checkoutFragment"
+            app:destination="@id/checkoutFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/orderHistoryFragment"
+        android:name="com.course.phoneshop.ui.order.OrderHistoryFragment"
+        android:label="Заказы"
+        tools:layout="@layout/fragment_order_history">
+
+        <action
+            android:id="@+id/action_orderHistoryFragment_to_orderDetailFragment"
+            app:destination="@id/orderDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.course.phoneshop.ui.auth.ProfileFragment"
+        android:label="Профиль"
+        tools:layout="@layout/fragment_profile">
+
+        <action
+            android:id="@+id/action_profileFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+
+        <action
+            android:id="@+id/action_profileFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+    </fragment>
+
+    <!-- Другие фрагменты -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.course.phoneshop.ui.auth.LoginFragment"
+        android:label="Вход"
+        tools:layout="@layout/fragment_login">
+
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.course.phoneshop.ui.auth.RegisterFragment"
+        android:label="Регистрация"
+        tools:layout="@layout/fragment_register" />
+
+    <fragment
+        android:id="@+id/checkoutFragment"
+        android:name="com.course.phoneshop.ui.order.CheckoutFragment"
+        android:label="Оформление заказа"
+        tools:layout="@layout/fragment_checkout">
+
+        <action
+            android:id="@+id/action_checkoutFragment_to_orderSuccessFragment"
+            app:destination="@id/orderSuccessFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/orderSuccessFragment"
+        android:name="com.course.phoneshop.ui.order.OrderSuccessFragment"
+        android:label="Заказ оформлен"
+        tools:layout="@layout/fragment_order_success">
+
+        <argument
+            android:name="orderNumber"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/orderDetailFragment"
+        android:name="com.course.phoneshop.ui.order.OrderDetailFragment"
+        android:label="Детали заказа"
+        tools:layout="@layout/fragment_order_detail">
+
+        <argument
+            android:name="orderId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/productsFragment"
+        android:name="com.course.phoneshop.ui.products.ProductsFragment"
+        android:label="Товары"
+        tools:layout="@layout/fragment_products">
+
+        <argument
+            android:name="categoryId"
+            app:argType="integer" />
+
+        <action
+            android:id="@+id/action_products_to_product_detail"
+            app:destination="@id/productDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/productDetailFragment"
+        android:name="com.course.phoneshop.ui.products.ProductDetailFragment"
+        android:label="Детали товара"
+        tools:layout="@layout/fragment_product_detail">
+
+        <argument
+            android:name="productId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/servicesFragment"
+        android:name="com.course.phoneshop.ui.services.ServicesFragment"
+        android:label="Услуги"
+        tools:layout="@layout/fragment_services">
+
+        <action
+            android:id="@+id/action_services_to_service_detail"
+            app:destination="@id/serviceDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/serviceDetailFragment"
+        android:name="com.course.phoneshop.ui.services.ServiceDetailFragment"
+        android:label="Детали услуги"
+        tools:layout="@layout/fragment_service_detail">
+
+        <argument
+            android:name="serviceId"
+            app:argType="integer" />
+    </fragment>
+
+</navigation>
